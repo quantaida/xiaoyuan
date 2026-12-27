@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head('活动报名', '校园讲座、文体赛事与社团活动，在线查看并报名', null, '/activities', null)}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item active" aria-current="page">活动报名</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">活动报名</h1>
+      <p class="page-lead mb-0">校内讲座、文体赛事与社团活动，查看名额进度，登录后在线报名</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <form class="row g-2 mb-4" action="/activities" method="get" role="search">
+        <div class="col-12 col-sm-5 col-lg-4">
+          <label class="visually-hidden" for="actKeyword">活动名称</label>
+          <input class="form-control" id="actKeyword" name="keyword" type="search" th:value="${keyword}" placeholder="输入活动名称搜索" maxlength="40">
+        </div>
+        <div class="col-8 col-sm-4 col-lg-3">
+          <label class="visually-hidden" for="actStatus">活动状态</label>
+          <select class="form-select" id="actStatus" name="status">
+            <option value="">全部状态</option>
+            <option value="报名中" th:selected="${status == '报名中'}">报名中</option>
+            <option value="报名截止" th:selected="${status == '报名截止'}">报名截止</option>
+            <option value="进行中" th:selected="${status == '进行中'}">进行中</option>
+            <option value="已结束" th:selected="${status == '已结束'}">已结束</option>
+          </select>
+        </div>
+        <div class="col-4 col-sm-auto">
+          <button class="btn btn-primary w-100" type="submit">筛选</button>
+        </div>
+        <div class="col-12 col-sm-auto" th:if="${!#strings.isEmpty(keyword) or !#strings.isEmpty(status)}">
+          <a class="btn btn-outline-primary w-100" href="/activities">清空条件</a>
+        </div>
+      </form>
+
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <span class="small text-muted">共找到 <span class="num" th:text="${total}">0</span> 场活动</span>
+        <span class="small text-muted" th:if="${totalPages > 1}">第 <span class="num" th:text="${page}">1</span> / <span class="num" th:text="${totalPages}">1</span> 页</span>
+      </div>
+
+      <div class="empty-state side-card" th:if="${activities == null or activities.isEmpty()}">
+        <img src="/img/empty.svg" alt="" width="160" height="110" loading="lazy">
+        <div class="title">暂无可查看的活动</div>
+        <div>学校发布活动后会第一时间展示在这里，请稍后再来</div>
+      </div>
+
+      <div class="row g-4" th:if="${activities != null and !activities.isEmpty()}">
+        <div class="col-12 col-sm-6 col-lg-4" th:each="a : ${activities}">
+          <article class="p-card">
+            <a class="cover" th:href="${'/activities/' + a.id}">
+              <img th:src="${#strings.isEmpty(a.coverImage) ? '/img/activity.svg' : a.coverImage}" th:alt="${a.activityName}" src="/img/activity.svg" loading="lazy" width="640" height="360" data-fallback="/img/activity.svg">
+            </a>
+            <div class="body">
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="p-tag" th:classappend="${a.status == '报名中'} ? 'p-tag-success' : (${a.status == '报名截止' or a.status == '进行中'} ? 'p-tag-warning' : 'p-tag-muted')" th:text="${a.status}">报名中</span>
+                <span class="small text-muted" th:if="${a.organizerName != null and !#strings.isEmpty(a.organizerName)}" th:text="${a.organizerName}">主办方</span>
+              </div>
+              <h2 class="title"><a th:href="${'/activities/' + a.id}" th:text="${a.activityName}">活动名称</a></h2>
+              <div class="summary">
+                <span class="num" th:text="${#temporals.format(a.startTime, 'MM月dd日 HH:mm')}">时间</span>
+                <span th:if="${a.location != null and !#strings.isEmpty(a.location)}"> · <span th:text="${a.location}">地点</span></span>
+              </div>
+              <div class="meta">
+                <span>已报名 <span class="num" th:text="${a.signupCount == null ? 0 : a.signupCount}">0</span> / <span class="num" th:text="${a.quota == null ? 0 : a.quota}">0</span></span>
+                <span th:if="${a.fee != null and a.fee.signum() > 0}" class="num" th:text="'¥' + ${a.fee}">¥0</span>
+                <span th:if="${a.fee == null or a.fee.signum() == 0}">免费</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="分页导航" th:if="${totalPages > 1}">
+        <a th:if="${page > 1}" th:href="@{${pageBase}(page=${page - 1}, keyword=${keyword}, status=${status})}" rel="prev">上一页</a>
+        <span th:if="${page <= 1}" class="disabled">上一页</span>
+        <th:block th:each="i : ${#numbers.sequence(1, totalPages)}">
+          <th:block th:if="${i == 1 or i == totalPages or (i >= page - 2 and i <= page + 2)}">
+            <span th:if="${i == page}" class="current" th:text="${i}">1</span>
+            <a th:if="${i != page}" th:href="@{${pageBase}(page=${i}, keyword=${keyword}, status=${status})}" th:text="${i}">2</a>
+          </th:block>
+        </th:block>
+        <a th:if="${page < totalPages}" th:href="@{${pageBase}(page=${page + 1}, keyword=${keyword}, status=${status})}" rel="next">下一页</a>
+        <span th:if="${page >= totalPages}" class="disabled">下一页</span>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

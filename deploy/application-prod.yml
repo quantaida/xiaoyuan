@@ -1,0 +1,44 @@
+# 校园综合服务平台 · 生产环境样例（以环境变量注入，不落任何真实密钥）
+# 实际部署时由 backend/src/main/resources/application-prod.yml 打包进 jar，并通过 /opt/campus/.env 覆盖。
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:quantaida_campus}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: ${DB_USERNAME:campus_app}
+    password: ${DB_PASSWORD:}
+    hikari:
+      pool-name: CampusHikariPool
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: 3s
+  thymeleaf:
+    cache: true
+
+campus:
+  storage:
+    driver: ${STORAGE_DRIVER:LOCAL}
+    local-path: ${LOCAL_STORAGE_PATH:/opt/campus/storage}
+  portal-base-domain: ${PORTAL_BASE_DOMAIN:quantaida.cloud}
+  backup:
+    dir: ${BACKUP_DIR:/opt/campus/backup}
+    keep-days: ${BACKUP_KEEP_DAYS:30}
+
+logging:
+  level:
+    root: warn
+    com.quantaida.campus: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} campus. [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} campus. [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ${LOG_PATH:/opt/campus/logs}/campus.log

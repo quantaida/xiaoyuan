@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.quantaida.campus.module.system.mapper.SysUserMapper">
+    <sql id="Base_Column_List">
+        id, tenant_id, username, password_hash, real_name, phone, email, avatar, user_type, org_id, campus_id,
+        student_no, cert_last4, certified, banned, status, must_change_pwd, work_status, skills, max_orders,
+        language, theme, last_login_at, last_login_ip, pwd_updated_at, created_at, updated_at, deleted
+    </sql>
+</mapper>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head(${site.seoTitle}, ${site.seoDescription}, ${site.seoKeywords}, '/', ${site.shareImage})}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <!-- 首屏 Banner -->
+  <section class="hero-carousel" aria-label="首页轮播">
+    <div class="hero-swiper" data-hero>
+      <div class="hero-track">
+        <div class="hero-slide" th:if="${#lists.isEmpty(banners)}">
+          <img src="/img/banner.svg" alt="校园服务 一站办理" width="1410" height="600" fetchpriority="high">
+          <div class="hero-caption container">
+            <h1 th:text="${site.schoolName} + ' · 校园服务 一站办理'">校园服务 一站办理</h1>
+            <p>报修、场馆、活动、失物、闲置、跑腿与反馈，一个入口全部搞定</p>
+          </div>
+        </div>
+        <div class="hero-slide" th:each="b : ${banners}">
+          <img th:src="${#strings.isEmpty(b.imageUrl) ? '/img/banner.svg' : b.imageUrl}" th:alt="${b.title}" src="/img/banner.svg" width="1410" height="600" th:attr="fetchpriority=${bStat.first ? 'high' : 'auto'}" data-fallback="/img/banner.svg">
+          <div class="hero-caption container">
+            <h1 th:text="${#strings.isEmpty(b.title) ? site.schoolName : b.title}">校园服务 一站办理</h1>
+            <p th:if="${b.linkType == '外链' and !#strings.isEmpty(b.linkValue)}"><a class="text-white text-decoration-underline" th:href="${b.linkValue}" target="_blank" rel="noopener nofollow">了解详情 →</a></p>
+            <p th:if="${b.linkType == '栏目' and !#strings.isEmpty(b.linkValue)}"><a class="text-white text-decoration-underline" th:href="${b.linkValue}">查看详情 →</a></p>
+            <p th:if="${b.linkType == '内容' and !#strings.isEmpty(b.linkValue)}"><a class="text-white text-decoration-underline" th:href="${'/article/' + b.linkValue}">查看详情 →</a></p>
+          </div>
+        </div>
+      </div>
+      <th:block th:if="${banners != null and banners.size() > 1}">
+        <button class="hero-arrow prev" type="button" aria-label="上一张">‹</button>
+        <button class="hero-arrow next" type="button" aria-label="下一张">›</button>
+        <div class="hero-dots">
+          <button th:each="b, bStat : ${banners}" type="button" th:classappend="${bStat.first} ? 'active' : ''" th:attr="aria-label=${'第' + (bStat.index + 1) + '张'}"></button>
+        </div>
+      </th:block>
+    </div>
+  </section>
+
+  <!-- 服务宫格 + 公告条 -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="notice-bar mb-4" th:if="${notices != null and !notices.isEmpty()}">
+        <span class="tag">最新公告</span>
+        <a th:href="${'/article/' + notices[0].id}" th:text="${notices[0].title}">公告标题</a>
+        <a class="ms-auto flex-shrink-0 d-none d-md-inline" href="/category/1">更多 ›</a>
+      </div>
+      <div class="service-grid">
+        <a class="service-tile" href="/services#repair">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span>
+          <span class="name">报修服务</span><span class="desc">故障报修 上门维修</span>
+        </a>
+        <a class="service-tile" href="/venues">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M3 21h18"/></svg></span>
+          <span class="name">场馆预约</span><span class="desc">场地时段 在线预约</span>
+        </a>
+        <a class="service-tile" href="/activities">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3M14 15h2"/></svg></span>
+          <span class="name">活动报名</span><span class="desc">校园活动 名额进度</span>
+        </a>
+        <a class="service-tile" href="/lost">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 12h16"/></svg></span>
+          <span class="name">失物招领</span><span class="desc">拾物寻物 公开启事</span>
+        </a>
+        <a class="service-tile" href="/services#flea">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
+          <span class="name">校园闲置</span><span class="desc">好物流转 校内交易</span>
+        </a>
+        <a class="service-tile" href="/services#errand">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+          <span class="name">跑腿代办</span><span class="desc">代取代送 省时省力</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 本周热门活动 -->
+  <section class="section" th:if="${hotActivities != null and !hotActivities.isEmpty()}">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">本周热门活动</h2>
+          <p class="section-sub">校内讲座、文体赛事与社团活动，报名从速</p>
+        </div>
+        <a href="/activities" class="flex-shrink-0">全部活动 ›</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-sm-6 col-lg-3" th:each="a : ${hotActivities}">
+          <article class="p-card">
+            <a class="cover" th:href="${'/activities/' + a.id}">
+              <img th:src="${#strings.isEmpty(a.coverImage) ? '/img/activity.svg' : a.coverImage}" th:alt="${a.activityName}" src="/img/activity.svg" loading="lazy" width="640" height="360" data-fallback="/img/activity.svg">
+            </a>
+            <div class="body">
+              <h3 class="title"><a th:href="${'/activities/' + a.id}" th:text="${a.activityName}">活动名称</a></h3>
+              <div class="summary">
+                <span th:text="${#temporals.format(a.startTime, 'MM月dd日 HH:mm')}">时间</span>
+                <span th:if="${a.location != null}"> · <span th:text="${a.location}">地点</span></span>
+              </div>
+              <div class="meta">
+                <span>已报名 <span class="num" th:text="${a.signupCount == null ? 0 : a.signupCount}">0</span> / <span class="num" th:text="${a.quota == null ? 0 : a.quota}">0</span></span>
+                <span th:if="${a.fee != null and a.fee.signum() > 0}" class="num" th:text="'¥' + ${a.fee}">¥0</span>
+                <span th:if="${a.fee == null or a.fee.signum() == 0}">免费</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场馆余量速览 + 服务数据 -->
+  <section class="section" style="background:var(--neutral-1)">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">场馆余量速览</h2>
+          <p class="section-sub">开放中的场馆与时段，进入详情查看一周可约时段</p>
+        </div>
+        <a href="/venues" class="flex-shrink-0">全部场馆 ›</a>
+      </div>
+      <div class="row g-4 mb-4" th:if="${venues != null and !venues.isEmpty()}">
+        <div class="col-12 col-sm-6 col-lg-3" th:each="v : ${venues}">
+          <article class="p-card venue-card">
+            <a class="cover" th:href="${'/venues/' + v.id}">
+              <img th:src="${#strings.isEmpty(v.coverImage) ? '/img/venue.svg' : v.coverImage}" th:alt="${v.venueName}" src="/img/venue.svg" loading="lazy" width="640" height="400" data-fallback="/img/venue.svg">
+            </a>
+            <div class="body">
+              <h3 class="title"><a th:href="${'/venues/' + v.id}" th:text="${v.venueName}">场馆名称</a></h3>
+              <div class="summary" th:text="${v.venueType} + ' · 可容纳 ' + ${v.capacity} + ' 人'">类型 · 容量</div>
+              <div class="meta">
+                <span th:text="${v.openTime} + '–' + ${v.closeTime}">开放时间</span>
+                <span class="num" th:if="${v.basePrice != null}" th:text="'¥' + ${v.basePrice} + '/时段'">¥0</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="empty-state" th:if="${venues == null or venues.isEmpty()}">
+        <img src="/img/empty.svg" alt="" width="160" height="110" loading="lazy">
+        <div class="title">暂无开放预约的场馆</div>
+        <div>场馆开放后会第一时间在这里展示，请稍后再来</div>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="value"><span class="num" th:text="${stats.repairCount}">0</span><em>单</em></div>
+          <div class="label">本月处理报修</div>
+        </div>
+        <div class="stat-box">
+          <div class="value" th:if="${stats.satisfaction != null}"><span class="num" th:text="${stats.satisfaction}">0</span><em>%</em></div>
+          <div class="value" th:if="${stats.satisfaction == null}">—</div>
+          <div class="label">服务满意度</div>
+        </div>
+        <div class="stat-box">
+          <div class="value"><span class="num" th:text="${stats.venueOpen}">0</span><em>个</em></div>
+          <div class="label">开放预约场馆</div>
+        </div>
+        <div class="stat-box">
+          <div class="value"><span class="num" th:text="${stats.activityOpen}">0</span><em>场</em></div>
+          <div class="label">正在报名的活动</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新公告 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">最新公告</h2>
+          <p class="section-sub">通知公告、校园动态与服务指南</p>
+        </div>
+      </div>
+      <div class="empty-state" th:if="${notices == null or notices.isEmpty()}">
+        <img src="/img/empty.svg" alt="" width="160" height="110" loading="lazy">
+        <div class="title">暂无公告</div>
+        <div>学校发布通知后会展示在这里</div>
+      </div>
+      <div class="list-group list-group-flush" th:if="${notices != null and !notices.isEmpty()}">
+        <a class="list-group-item list-group-item-action d-flex align-items-start gap-3 py-3" th:each="c : ${notices}" th:href="${'/article/' + c.id}">
+          <span class="p-tag p-tag-primary flex-shrink-0" th:text="${#strings.isEmpty(c.categoryName) ? '公告' : c.categoryName}">通知公告</span>
+          <span class="flex-grow-1">
+            <span class="d-block fw-semibold text-dark" th:text="${c.title}">标题</span>
+            <span class="d-block small text-muted" th:text="${c.summary}">摘要</span>
+          </span>
+          <span class="small text-muted flex-shrink-0 d-none d-sm-inline num" th:text="${c.publishedAt}">时间</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 CTA -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="p-4 p-md-5 rounded-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3" style="background:var(--brand-soft)">
+        <div>
+          <h2 class="section-title mb-1">有困难，找校园综合服务平台</h2>
+          <p class="section-sub mb-0">报修、预约、报名、失物、闲置、跑腿与反馈，一站式办理</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary btn-lg" href="/services#repair">立即报修</a>
+          <a class="btn btn-outline-primary btn-lg" href="/venues">预约场馆</a>
+          <a class="btn btn-outline-primary btn-lg" href="/message">在线留言</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

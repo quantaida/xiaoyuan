@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head(${category.seoTitle}, ${category.seoDescription}, ${category.seoKeywords}, ${pageBase}, null)}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item active" aria-current="page" th:text="${category.name}">栏目</li>
+        </ol>
+      </nav>
+      <h1 class="page-title" th:text="${category.name}">栏目</h1>
+      <p class="page-lead mb-0" th:if="${not #strings.isEmpty(category.seoDescription)}" th:text="${category.seoDescription}">栏目简介</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="small text-muted">共 <span class="num" th:text="${total}">0</span> 篇内容</span>
+            <span class="small text-muted" th:if="${totalPages > 1}">第 <span class="num" th:text="${page}">1</span> / <span class="num" th:text="${totalPages}">1</span> 页</span>
+          </div>
+
+          <div class="empty-state side-card" th:if="${contents == null or contents.isEmpty()}">
+            <img src="/img/empty.svg" alt="" width="160" height="110" loading="lazy">
+            <div class="title">该栏目暂无内容</div>
+            <div>内容发布后会第一时间展示在这里，请稍后再来查看</div>
+          </div>
+
+          <div th:if="${contents != null and !contents.isEmpty()}">
+            <article class="side-card mb-3" th:each="c : ${contents}">
+              <div class="row g-3 align-items-center">
+                <div class="col-12 col-sm-4" th:if="${!#strings.isEmpty(c.coverImage)}">
+                  <a th:href="${'/article/' + c.id}">
+                    <img class="img-fluid rounded-3" th:src="${c.coverImage}" th:alt="${c.title}" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%" data-fallback="/img/empty.svg">
+                  </a>
+                </div>
+                <div th:classappend="${!#strings.isEmpty(c.coverImage)} ? 'col-12 col-sm-8' : 'col-12'">
+                  <h2 class="fs-5 fw-semibold mb-2">
+                    <span class="p-tag p-tag-warning me-2" th:if="${c.topFlag != null and c.topFlag == 1}">置顶</span>
+                    <a class="text-dark text-decoration-none" th:href="${'/article/' + c.id}" th:text="${c.title}">内容标题</a>
+                  </h2>
+                  <p class="text-muted small mb-3" th:text="${c.summary}">内容摘要</p>
+                  <div class="d-flex flex-wrap gap-3 small text-muted">
+                    <span class="p-tag p-tag-primary" th:if="${!#strings.isEmpty(c.categoryName)}" th:text="${c.categoryName}">分类</span>
+                    <span class="num" th:if="${!#strings.isEmpty(c.publishedAt)}" th:text="${c.publishedAt}">发布时间</span>
+                    <span>阅读 <span class="num" th:text="${c.viewCount}">0</span></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <nav class="pager" aria-label="分页导航" th:if="${totalPages > 1}">
+            <a th:if="${page > 1}" th:href="@{${pageBase}(page=${page - 1})}" rel="prev">上一页</a>
+            <span th:if="${page <= 1}" class="disabled">上一页</span>
+            <th:block th:each="i : ${#numbers.sequence(1, totalPages)}">
+              <th:block th:if="${i == 1 or i == totalPages or (i >= page - 2 and i <= page + 2)}">
+                <span th:if="${i == page}" class="current" th:text="${i}">1</span>
+                <a th:if="${i != page}" th:href="@{${pageBase}(page=${i})}" th:text="${i}">2</a>
+              </th:block>
+            </th:block>
+            <a th:if="${page < totalPages}" th:href="@{${pageBase}(page=${page + 1})}" rel="next">下一页</a>
+            <span th:if="${page >= totalPages}" class="disabled">下一页</span>
+          </nav>
+        </div>
+
+        <aside class="col-12 col-lg-4">
+          <div class="side-card mb-4">
+            <h2 class="fs-6 fw-semibold mb-3">栏目导航</h2>
+            <div class="list-group list-group-flush">
+              <a class="list-group-item list-group-item-action px-0 d-flex justify-content-between align-items-center"
+                 th:each="cat : ${categories}" th:href="${cat.path != null and !#strings.isEmpty(cat.path) ? cat.path : '/category/' + cat.id}"
+                 th:target="${cat.external} ? '_blank' : null" th:rel="${cat.external} ? 'noopener nofollow' : null">
+                <span th:text="${cat.name}">栏目名称</span>
+                <span class="text-muted small" th:text="${cat.external} ? '↗' : '›'">›</span>
+              </a>
+            </div>
+          </div>
+          <div class="side-card mb-4">
+            <h2 class="fs-6 fw-semibold mb-3">站内搜索</h2>
+            <form action="/search" method="get" class="d-flex gap-2" role="search">
+              <label class="visually-hidden" for="sideSearch">搜索关键词</label>
+              <input class="form-control" id="sideSearch" name="keyword" type="search" placeholder="搜索公告、指南、活动" maxlength="40">
+              <button class="btn btn-primary flex-shrink-0" type="submit">搜索</button>
+            </form>
+          </div>
+          <div class="side-card" style="background:var(--brand-soft);border-color:transparent">
+            <h2 class="fs-6 fw-semibold mb-2">没找到想要的信息？</h2>
+            <p class="small text-muted mb-3">欢迎通过在线留言咨询、建议或反馈问题，学校工作人员会尽快回复。</p>
+            <a class="btn btn-primary btn-sm" href="/message">在线留言</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

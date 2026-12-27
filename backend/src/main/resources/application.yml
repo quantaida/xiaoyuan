@@ -1,0 +1,79 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: quantaida-campus-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 30MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+  web:
+    resources:
+      static-locations: classpath:/static/,file:../portal/,file:./portal/,file:/opt/campus/portal/
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: 3s
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.quantaida.campus.module
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+campus:
+  token-ttl-minutes: 30
+  captcha-ttl-minutes: 5
+  portal-base-domain: ${PORTAL_BASE_DOMAIN:quantaida.cloud}
+  storage:
+    driver: ${STORAGE_DRIVER:LOCAL}
+    local-path: ${LOCAL_STORAGE_PATH:./data/storage}
+    endpoint: ${MINIO_ENDPOINT:http://127.0.0.1:9000}
+    access-key: ${MINIO_ACCESS_KEY:}
+    secret-key: ${MINIO_SECRET_KEY:}
+    bucket: ${MINIO_BUCKET:campus}
+  wechat:
+    app-id: ${WX_APPID:}
+    app-secret: ${WX_SECRET:}
+    pay-mch-id: ${WX_PAY_MCH_ID:}
+    pay-api-v3-key: ${WX_PAY_API_V3_KEY:}
+  sms:
+    default-channel: ${SMS_DEFAULT_CHANNEL:LOCAL_LOG}
+  oauth:
+    enabled: ${OAUTH_ENABLED:false}
+    authorize-url: ${OAUTH_AUTHORIZE_URL:}
+    token-url: ${OAUTH_TOKEN_URL:}
+    userinfo-url: ${OAUTH_USERINFO_URL:}
+    client-id: ${OAUTH_CLIENT_ID:}
+    client-secret: ${OAUTH_CLIENT_SECRET:}
+  backup:
+    dir: ${BACKUP_DIR:./data/backup}
+    keep-days: ${BACKUP_KEEP_DAYS:30}

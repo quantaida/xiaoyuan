@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="登录页品牌背景">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F6FEB"/>
+      <stop offset="1" stop-color="#0B3B8C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2">
+    <circle cx="1020" cy="170" r="220"/>
+    <circle cx="1020" cy="170" r="150"/>
+    <circle cx="160" cy="780" r="200"/>
+    <circle cx="160" cy="780" r="130"/>
+    <path d="M0 560c240-90 360 70 600 0s420-140 600-60"/>
+  </g>
+  <g opacity=".9" transform="translate(880 640)">
+    <path d="M0 0 130 66 260 0 260 130 130 196 0 130Z" fill="#fff" opacity=".1"/>
+    <path d="M130-96 0-30l130 66 130-66-130-66Z" fill="#fff" opacity=".85"/>
+    <path d="M60-16v62c0 28 33 50 70 50s70-22 70-50v-62l-70 34-70-34Z" fill="#BFD7FF"/>
+  </g>
+</svg>

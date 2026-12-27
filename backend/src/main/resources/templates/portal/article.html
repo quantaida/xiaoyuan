@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head(${article.title}, ${article.summary}, null, ${'/article/' + article.id}, ${article.coverImage})}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item active" aria-current="page" th:text="${#strings.isEmpty(categoryName) ? '正文' : categoryName}">分类</li>
+        </ol>
+      </nav>
+      <h1 class="page-title" th:text="${article.title}">文章标题</h1>
+      <div class="d-flex flex-wrap gap-3 small text-muted mt-2">
+        <span class="p-tag p-tag-primary" th:if="${!#strings.isEmpty(categoryName)}" th:text="${categoryName}">分类</span>
+        <span th:if="${!#strings.isEmpty(publishedAtText)}">发布时间：<span class="num" th:text="${publishedAtText}">2026-01-01 09:00</span></span>
+        <span>阅读 <span class="num" th:text="${article.viewCount == null ? 0 : article.viewCount}">0</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <article class="side-card">
+            <img th:if="${!#strings.isEmpty(article.coverImage)}" class="img-fluid rounded-3 mb-4 w-100" th:src="${article.coverImage}" th:alt="${article.title}" style="max-height:380px;object-fit:cover" data-fallback="/img/empty.svg">
+            <div class="article-body" th:utext="${html}"></div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-top pt-3 mt-4">
+              <a class="btn btn-outline-primary btn-sm" href="javascript:history.back()">‹ 返回上一页</a>
+              <a class="btn btn-primary btn-sm" href="/message">咨询或反馈</a>
+            </div>
+          </article>
+        </div>
+
+        <aside class="col-12 col-lg-4">
+          <div class="side-card mb-4" th:if="${related != null and !related.isEmpty()}">
+            <h2 class="fs-6 fw-semibold mb-3">相关阅读</h2>
+            <div class="list-group list-group-flush">
+              <a class="list-group-item list-group-item-action px-0 py-2" th:each="r : ${related}" th:href="${'/article/' + r.id}">
+                <span class="d-block text-dark small fw-semibold" th:text="${r.title}">相关文章</span>
+                <span class="d-block text-muted small num" th:text="${r.publishedAt}">时间</span>
+              </a>
+            </div>
+          </div>
+          <div class="side-card" style="background:var(--brand-soft);border-color:transparent">
+            <h2 class="fs-6 fw-semibold mb-2">需要帮助？</h2>
+            <p class="small text-muted mb-3">对本文内容有疑问，或想咨询校园服务事项，欢迎在线留言。</p>
+            <a class="btn btn-primary btn-sm" href="/message">在线留言</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

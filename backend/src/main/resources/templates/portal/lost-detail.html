@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head(${item.itemName}, ${item.description}, null, ${'/lost/' + item.id}, null)}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item"><a href="/lost">失物招领</a></li>
+          <li class="breadcrumb-item active" aria-current="page" th:text="${item.itemName}">物品名称</li>
+        </ol>
+      </nav>
+      <h1 class="page-title" th:text="${item.itemName}">物品名称</h1>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <span class="p-tag" th:classappend="${item.itemType == '拾物'} ? 'p-tag-success' : 'p-tag-warning'" th:text="${item.itemType == '拾物' ? '拾物招领' : '寻物启事'}">寻物启事</span>
+        <span class="p-tag p-tag-muted" th:text="${item.status}">已发布</span>
+        <span class="small text-muted num" th:if="${!#strings.isEmpty(createdText)}" th:text="'发布于 ' + ${createdText}">发布时间</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <article class="side-card">
+            <div class="photo-grid mb-4" th:if="${photos != null and !photos.isEmpty()}">
+              <img th:each="p : ${photos}" th:src="${p}" alt="启事照片" loading="lazy" data-fallback="/img/lost.svg">
+            </div>
+            <h2 class="fs-5 fw-semibold mb-3">启事详情</h2>
+            <div class="article-body" th:if="${item.description != null and !#strings.isEmpty(item.description)}" style="white-space:pre-line" th:text="${item.description}">详情</div>
+            <p class="text-muted mb-0" th:if="${item.description == null or #strings.isEmpty(item.description)}">发布者未填写详细描述。</p>
+          </article>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="side-card mb-4">
+            <h2 class="fs-6 fw-semibold mb-3">启事信息</h2>
+            <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+              <li><span class="text-muted">启事类型：</span><span th:text="${item.itemType == '拾物' ? '拾物招领（捡到物品寻找失主）' : '寻物启事（寻找丢失物品）'}">寻物启事</span></li>
+              <li th:if="${item.category != null and !#strings.isEmpty(item.category)}"><span class="text-muted">物品类别：</span><span th:text="${item.category}">类别</span></li>
+              <li th:if="${item.location != null and !#strings.isEmpty(item.location)}"><span class="text-muted">地点：</span><span th:text="${item.location}">地点</span></li>
+              <li th:if="${item.lostTime != null and !#strings.isEmpty(item.lostTime)}"><span class="text-muted">时间：</span><span th:text="${item.lostTime}">时间</span></li>
+              <li th:if="${item.publisherName != null and !#strings.isEmpty(item.publisherName)}"><span class="text-muted">发布人：</span><span th:text="${item.publisherName}">发布人</span></li>
+              <li th:if="${item.contactPublic != null and item.contactPublic == 1 and item.contactPhone != null and !#strings.isEmpty(item.contactPhone)}">
+                <span class="text-muted">联系方式：</span><span class="num" th:text="${item.contactPhone}">手机号</span>
+              </li>
+              <li th:if="${item.contactPublic == null or item.contactPublic != 1}">
+                <span class="text-muted">联系方式：</span><span>发布人未公开联系方式，请登录后认领或在线留言</span>
+              </li>
+            </ul>
+            <div class="d-grid gap-2">
+              <a class="btn btn-primary" href="/tenant/login">登录后认领 / 提供线索</a>
+              <a class="btn btn-outline-primary" href="/message">在线留言</a>
+            </div>
+          </div>
+          <div class="side-card" style="background:var(--brand-soft);border-color:transparent">
+            <h2 class="fs-6 fw-semibold mb-2">温馨提示</h2>
+            <p class="small text-muted mb-0">认领物品时请配合出示有效证件或描述物品特征，谨防冒领；涉及财物交接请尽量在校园公共场所进行。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

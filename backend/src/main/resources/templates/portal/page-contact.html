@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head(${page.title}, ${page.seoDescription}, ${page.seoKeywords}, '/contact', null)}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item active" aria-current="page" th:text="${page.title}">联系我们</li>
+        </ol>
+      </nav>
+      <h1 class="page-title" th:text="${page.title}">联系我们</h1>
+      <p class="page-lead mb-0">服务电话、办公地址与在线留言渠道，期待为您解答</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <div class="side-card h-100">
+            <h2 class="fs-5 fw-semibold mb-3">联系方式</h2>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
+              <li>
+                <div class="text-muted small">服务电话</div>
+                <div class="fw-semibold num fs-5" th:text="${site.contactPhone != null and !#strings.isEmpty(site.contactPhone) ? site.contactPhone : '请通过在线留言联系'}">0571-88880001</div>
+              </li>
+              <li>
+                <div class="text-muted small">电子邮箱</div>
+                <div class="fw-semibold" th:text="${site.contactEmail != null and !#strings.isEmpty(site.contactEmail) ? site.contactEmail : '请通过在线留言联系'}">service@demo.edu.cn</div>
+              </li>
+              <li>
+                <div class="text-muted small">办公地址</div>
+                <div class="fw-semibold" th:text="${site.address != null and !#strings.isEmpty(site.address) ? site.address : '请通过在线留言咨询'}">后勤服务大厅</div>
+              </li>
+              <li>
+                <div class="text-muted small">工作时间</div>
+                <div class="fw-semibold">工作日 8:30–17:30</div>
+              </li>
+            </ul>
+            <div class="d-grid gap-2">
+              <a class="btn btn-primary" href="/message">在线留言</a>
+              <a class="btn btn-outline-primary" href="/services">查看服务大厅</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-8">
+          <article class="side-card">
+            <h2 class="fs-5 fw-semibold mb-3">咨询与反馈</h2>
+            <div class="article-body" th:if="${html != null and !#strings.isEmpty(html)}" th:utext="${html}">联系说明</div>
+            <p class="text-muted mb-0" th:if="${html == null or #strings.isEmpty(html)}">如您对校园服务有任何咨询、建议或投诉，欢迎通过在线留言提交，我们会尽快与您联系。</p>
+            <div class="alert-business ok mt-4 mb-0">
+              温馨提示：请勿在公开页面透露个人身份证号、银行卡号等敏感信息；涉及费用的事项请以学校官方公示渠道为准。
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle, pageDesc, pageKeywords, canonicalPath, ogImage)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${pageTitle != null and !#strings.isEmpty(pageTitle) ? pageTitle + ' · ' + site.schoolName : (site.seoTitle != null and !#strings.isEmpty(site.seoTitle) ? site.seoTitle : site.schoolName)}">校园综合服务平台</title>
+  <meta name="description" th:content="${pageDesc != null and !#strings.isEmpty(pageDesc) ? pageDesc : site.seoDescription}">
+  <meta name="keywords" th:content="${pageKeywords != null and !#strings.isEmpty(pageKeywords) ? pageKeywords : site.seoKeywords}">
+  <link rel="canonical" th:href="'https://' + ${site.host} + ${canonicalPath}">
+  <meta property="og:site_name" th:content="${site.schoolName}">
+  <meta property="og:title" th:content="${pageTitle != null and !#strings.isEmpty(pageTitle) ? pageTitle + ' · ' + site.schoolName : site.schoolName}">
+  <meta property="og:description" th:content="${pageDesc != null and !#strings.isEmpty(pageDesc) ? pageDesc : site.seoDescription}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" th:content="'https://' + ${site.host} + ${canonicalPath}">
+  <meta property="og:image" th:content="${ogImage != null and !#strings.isEmpty(ogImage) ? (ogImage.startsWith('http') ? ogImage : 'https://' + site.host + ogImage) : (site.shareImage.startsWith('http') ? site.shareImage : 'https://' + site.host + site.shareImage)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta th:if="${site.verificationCode != null and !#strings.isEmpty(site.verificationCode)}" name="baidu-site-verification" th:content="${site.verificationCode}">
+  <link rel="icon" th:href="${site.logo}" type="image/svg+xml">
+  <link rel="preload" href="/vendor/bootstrap/bootstrap.min.css" as="style">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+
+<header th:fragment="header" class="portal-topbar">
+  <div class="container">
+    <div class="portal-navbar d-flex align-items-center justify-content-between gap-3">
+      <a class="portal-brand" href="/">
+        <img th:src="${site.logo}" src="/img/logo.svg" alt="" width="34" height="34">
+        <span th:text="${site.schoolName}">校园综合服务平台</span>
+      </a>
+      <nav class="portal-nav" aria-label="主导航">
+        <a th:each="n : ${navs}" th:href="${n.path}" th:text="${n.name}"
+           th:classappend="${n.path == currentPath} ? 'active' : ''"
+           th:target="${n.external} ? '_blank' : null" th:rel="${n.external} ? 'noopener nofollow' : null">首页</a>
+      </nav>
+      <div class="portal-top-actions">
+        <a th:if="${site.platform}" class="btn btn-sm btn-outline-primary d-none d-sm-inline-flex" href="/platform/login">平台入口</a>
+        <a th:if="${site.platform}" class="btn btn-sm btn-primary" href="/tenant/login">学校登录</a>
+        <a th:if="${!site.platform}" class="btn btn-sm btn-primary" href="/message">在线留言</a>
+        <button class="portal-nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<footer th:fragment="footer" class="portal-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <img th:src="${site.logo}" src="/img/logo.svg" alt="" width="34" height="34" style="background:#fff;border-radius:8px;padding:4px">
+          <strong class="text-white fs-5" th:text="${site.schoolName}">校园综合服务平台</strong>
+        </div>
+        <p class="mb-0" style="font-size:14px;max-width:340px" th:text="${site.seoDescription}">面向师生的校园生活服务平台。</p>
+      </div>
+      <div>
+        <div class="footer-title">服务入口</div>
+        <ul class="footer-list">
+          <li><a href="/services#repair">报修服务</a></li>
+          <li><a href="/venues">场馆预约</a></li>
+          <li><a href="/activities">活动报名</a></li>
+          <li><a href="/lost">失物招领</a></li>
+          <li><a href="/services#flea">校园闲置 / 跑腿代办</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">快速链接</div>
+        <ul class="footer-list">
+          <li><a href="/services">服务大厅</a></li>
+          <li><a href="/guides">办事指南</a></li>
+          <li><a href="/about">关于我们</a></li>
+          <li><a href="/contact">联系我们</a></li>
+          <li><a href="/message">在线留言</a></li>
+          <li><a href="/privacy">隐私政策</a></li>
+          <li><a href="/agreement">用户协议</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">联系我们</div>
+        <ul class="footer-list">
+          <li th:if="${site.contactPhone != null and !#strings.isEmpty(site.contactPhone)}">服务电话：<span class="num" th:text="${site.contactPhone}">0571-88880001</span></li>
+          <li th:if="${site.contactEmail != null and !#strings.isEmpty(site.contactEmail)}">邮箱：<span th:text="${site.contactEmail}">service@demo.edu.cn</span></li>
+          <li th:if="${site.address != null and !#strings.isEmpty(site.address)}">地址：<span th:text="${site.address}">后勤服务大厅</span></li>
+          <li>工作时间：工作日 8:30–17:30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span th:text="${year}">2026</span> <span th:text="${site.schoolName}">校园综合服务平台</span> 版权所有</span>
+      <span class="d-flex flex-wrap gap-3">
+        <a th:if="${site.icpNo != null and !#strings.isEmpty(site.icpNo)}" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow" th:text="${site.icpNo}">ICP 备案号</a>
+        <a href="/sitemap.xml">站点地图</a>
+        <a href="/tenant/login">管理登录</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<th:block th:fragment="scripts">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="/js/portal.js" defer></script>
+  <th:block th:if="${site.analyticsCode != null and !#strings.isEmpty(site.analyticsCode)}" th:utext="${site.analyticsCode}"></th:block>
+</th:block>
+
+</body>
+</html>

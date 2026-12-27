@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:quantaida_campus}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      pool-name: CampusHikariPool
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+  thymeleaf:
+    cache: true
+
+campus:
+  storage:
+    local-path: ${LOCAL_STORAGE_PATH:/opt/campus/storage}
+
+logging:
+  level:
+    root: warn
+    com.quantaida.campus: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} campus. [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} campus. [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ${LOG_PATH:/opt/campus/logs}/campus.log

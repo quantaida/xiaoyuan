@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head('服务大厅', '报修、场馆预约、活动报名、失物招领、校园闲置与跑腿代办，一站式校园服务大厅', null, '/services', null)}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item active" aria-current="page">服务大厅</li>
+        </ol>
+      </nav>
+      <h1 class="page-title" th:text="${page != null} ? ${page.title} : '服务大厅'">服务大厅</h1>
+      <p class="page-lead mb-0">六项校园生活服务集中办理，报修、预约、报名、招领、闲置、跑腿一站搞定</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="service-grid">
+        <a class="service-tile" id="repair" href="#repair">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span>
+          <span class="name">报修服务</span><span class="desc">故障报修 上门维修</span>
+        </a>
+        <a class="service-tile" href="/venues">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M3 21h18"/></svg></span>
+          <span class="name">场馆预约</span><span class="desc">场地时段 在线预约</span>
+        </a>
+        <a class="service-tile" href="/activities">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3M14 15h2"/></svg></span>
+          <span class="name">活动报名</span><span class="desc">校园活动 名额进度</span>
+        </a>
+        <a class="service-tile" href="/lost">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 12h16"/></svg></span>
+          <span class="name">失物招领</span><span class="desc">拾物寻物 公开启事</span>
+        </a>
+        <a class="service-tile" id="flea" href="#flea">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
+          <span class="name">校园闲置</span><span class="desc">好物流转 校内交易</span>
+        </a>
+        <a class="service-tile" id="errand" href="#errand">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+          <span class="name">跑腿代办</span><span class="desc">代取代送 省时省力</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" th:if="${html != null and !#strings.isEmpty(html)}">
+    <div class="container">
+      <div class="side-card article-body" th:utext="${html}"></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="side-card h-100 d-flex flex-column">
+            <span class="p-tag p-tag-primary mb-2 align-self-start">校内师生使用</span>
+            <h2 class="fs-5 fw-semibold mb-2">报修、预约、报名、失物、闲置与跑腿</h2>
+            <p class="text-muted small flex-grow-1">登录学校端或打开校园小程序，即可提交报修单、预约场馆时段、报名校园活动、发布失物启事与闲置物品，并实时查看处理进度。</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a class="btn btn-primary" href="/tenant/login">师生登录</a>
+              <a class="btn btn-outline-primary" href="/message">遇到问题？在线留言</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-8">
+          <div class="side-card h-100">
+            <h2 class="fs-5 fw-semibold mb-3">服务大厅办事指南</h2>
+            <div class="empty-state py-4" th:if="${guides == null or guides.isEmpty()}">
+              <img src="/img/empty.svg" alt="" width="140" height="96" loading="lazy">
+              <div class="title">暂无办事指南</div>
+              <div>学校发布办事指南后会展示在这里，也可以直接在线留言咨询</div>
+            </div>
+            <div class="list-group list-group-flush" th:if="${guides != null and !guides.isEmpty()}">
+              <a class="list-group-item list-group-item-action d-flex align-items-start gap-3 px-0 py-3" th:each="g : ${guides}" th:href="${'/article/' + g.id}">
+                <span class="p-tag p-tag-primary flex-shrink-0">指南</span>
+                <span class="flex-grow-1">
+                  <span class="d-block fw-semibold text-dark" th:text="${g.title}">指南标题</span>
+                  <span class="d-block small text-muted" th:text="${g.summary}">摘要</span>
+                </span>
+                <span class="small text-muted flex-shrink-0 d-none d-sm-inline num" th:if="${g.publishedAt != null}" th:text="${#temporals.format(g.publishedAt, 'yyyy-MM-dd')}">日期</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="side-card h-100">
+            <span class="p-tag p-tag-success mb-2">校园闲置</span>
+            <h2 class="fs-5 fw-semibold mb-2">校内好物流转</h2>
+            <p class="text-muted small mb-3">教材、生活用品、数码配件等闲置物品在校内发布与流转，经平台审核后展示，交易双方均为校内实名用户。</p>
+            <a class="btn btn-outline-primary btn-sm" href="/tenant/login">登录后发布闲置</a>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="side-card h-100">
+            <span class="p-tag p-tag-warning mb-2">跑腿代办</span>
+            <h2 class="fs-5 fw-semibold mb-2">代取快递 代送物品</h2>
+            <p class="text-muted small mb-3">发布跑腿需求并填写酬金，校内接单同学接单后完成代取代送，进度全程可查，完成后双方互评。</p>
+            <a class="btn btn-outline-primary btn-sm" href="/tenant/login">登录后发布跑腿</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

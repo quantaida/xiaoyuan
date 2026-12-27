@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园综合服务平台 · 设计规范预览（DESIGN.md 配套）</title>
+  <style>
+    :root {
+      --c-brand: #1F6FEB; --c-brand-hover: #1A5FD0; --c-brand-soft: #EAF2FF;
+      --c-success: #16A34A; --c-success-text: #15803D; --c-warning: #D97706; --c-warning-text: #B45309;
+      --c-danger: #DC2626; --c-info: #0EA5E9; --c-info-text: #0369A1;
+      --n-1: #F8FAFC; --n-2: #F1F5F9; --n-3: #E2E8F0; --n-4: #CBD5E1; --n-5: #94A3B8; --n-6: #64748B; --n-7: #334155; --n-8: #1E293B; --n-9: #0F172A;
+      --r-sm: 4px; --r-md: 6px; --r-lg: 8px; --r-xl: 12px;
+      --s1: 0 1px 2px rgba(15,23,42,.06); --s2: 0 4px 12px rgba(15,23,42,.08); --s3: 0 12px 32px rgba(15,23,42,.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--n-1); color: var(--n-8); font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; line-height: 22px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 20px; line-height: 28px; font-weight: 600; margin: 0 0 4px; color: var(--n-9); }
+    h2 { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0 0 12px; color: var(--n-9); }
+    .lead { color: var(--n-6); font-size: 13px; line-height: 20px; margin: 0 0 24px; }
+    .card { background: #fff; border: 1px solid var(--n-3); border-radius: var(--r-lg); box-shadow: var(--s1); padding: 20px; margin-bottom: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+    .col { display: flex; flex-direction: column; gap: 8px; }
+    .muted { color: var(--n-6); font-size: 13px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .swatch { width: 116px; border: 1px solid var(--n-3); border-radius: var(--r-lg); overflow: hidden; background: #fff; }
+    .swatch .box { height: 52px; }
+    .swatch .meta { padding: 6px 8px; font-size: 12px; line-height: 18px; }
+    .swatch .meta b { display: block; font-weight: 500; color: var(--n-8); }
+    .swatch .meta span { color: var(--n-6); font-variant-numeric: tabular-nums; }
+    /* 按钮全状态 */
+    .btn { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; border-radius: var(--r-md); border: 1px solid transparent; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: var(--c-brand); color: #fff; }
+    .btn-primary:hover { background: var(--c-brand-hover); }
+    .btn-primary:active { background: #164FB0; }
+    .btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(31,111,235,.3); }
+    .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-plain { background: #fff; color: var(--n-8); border-color: var(--n-4); }
+    .btn-plain:hover { border-color: var(--c-brand); color: var(--c-brand); }
+    .btn-danger { background: var(--c-danger); color: #fff; }
+    .btn-text { background: transparent; color: var(--c-brand); padding: 0 8px; }
+    .btn-text:hover { background: var(--c-brand-soft); }
+    .spin { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; margin-right: 6px; animation: sp 1s linear infinite; display: inline-block; }
+    @keyframes sp { to { transform: rotate(360deg); } }
+    /* 输入全状态 */
+    .input { height: 42px; width: 220px; padding: 0 12px; border: 1px solid var(--n-4); border-radius: var(--r-md); font-size: 14px; font-family: inherit; color: var(--n-8); background: #fff; }
+    .input:hover { border-color: var(--n-5); }
+    .input:focus { outline: none; border-color: var(--c-brand); box-shadow: 0 0 0 3px rgba(31,111,235,.15); }
+    .input:disabled { background: var(--n-2); color: var(--n-5); cursor: not-allowed; }
+    .input.error { border-color: var(--c-danger); box-shadow: 0 0 0 3px rgba(220,38,38,.12); }
+    .input[readonly] { background: var(--n-1); }
+    .err-text { color: var(--c-danger); font-size: 12px; line-height: 18px; margin-top: 4px; }
+    .field-label { font-size: 14px; font-weight: 500; color: var(--n-7); margin-bottom: 6px; }
+    /* 标签全状态 */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; border-radius: var(--r-sm); font-size: 12px; line-height: 18px; font-weight: 500; background: var(--n-2); color: var(--n-7); white-space: nowrap; }
+    .pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
+    .is-info { background: rgba(14,165,233,.12); color: var(--c-info-text); }
+    .is-primary { background: var(--c-brand-soft); color: var(--c-brand-hover); }
+    .is-warning { background: rgba(217,119,6,.12); color: var(--c-warning-text); }
+    .is-success { background: rgba(22,163,74,.12); color: var(--c-success-text); }
+    .is-danger { background: rgba(220,38,38,.10); color: #B91C1C; }
+    /* 表格 */
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; background: var(--n-1); color: var(--n-7); font-size: 13px; font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--n-3); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--n-3); height: 40px; }
+    tbody tr:hover td { background: var(--n-1); }
+    td.right { text-align: right; font-variant-numeric: tabular-nums; }
+    /* 分页 */
+    .pager { display: flex; gap: 6px; align-items: center; justify-content: flex-end; margin-top: 12px; font-size: 13px; }
+    .pager span, .pager a { min-width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--n-3); border-radius: var(--r-md); color: var(--n-7); text-decoration: none; padding: 0 8px; }
+    .pager .current { background: var(--c-brand); border-color: var(--c-brand); color: #fff; }
+    .pager .disabled { color: var(--n-5); background: var(--n-1); }
+    /* 弹窗示意 */
+    .dialog { max-width: 420px; border-radius: var(--r-xl); box-shadow: var(--s3); border: 1px solid var(--n-3); background: #fff; overflow: hidden; }
+    .dialog .hd { padding: 16px 20px 8px; font-size: 16px; font-weight: 600; color: var(--n-9); }
+    .dialog .bd { padding: 0 20px 16px; font-size: 14px; color: var(--n-7); }
+    .dialog .ft { padding: 12px 20px 16px; display: flex; justify-content: flex-end; gap: 8px; }
+    /* 空态 / 骨架 / 上传 */
+    .empty { text-align: center; color: var(--n-6); padding: 32px 12px; font-size: 13px; }
+    .empty .circle { width: 72px; height: 54px; margin: 0 auto 12px; border-radius: 12px; background: var(--n-2); border: 1px dashed var(--n-4); }
+    .skeleton { height: 14px; border-radius: 4px; background: linear-gradient(90deg, var(--n-2) 25%, var(--n-3) 37%, var(--n-2) 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; margin-bottom: 10px; }
+    @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+    .upload-box { width: 104px; height: 104px; border: 1px dashed var(--n-4); border-radius: var(--r-lg); display: flex; align-items: center; justify-content: center; color: var(--n-6); font-size: 13px; background: var(--n-1); }
+    .upload-box.ok { border-style: solid; border-color: var(--c-success); background: rgba(22,163,74,.08); color: var(--c-success-text); }
+    .upload-box.fail { border-color: var(--c-danger); background: rgba(220,38,38,.06); color: var(--c-danger); flex-direction: column; gap: 4px; }
+    .upload-box.fail a { color: var(--c-brand); font-size: 12px; }
+    .type-row { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--n-3); }
+    .type-row:last-child { border-bottom: none; }
+    .spec-title { font-size: 20px; line-height: 28px; font-weight: 600; color: var(--n-9); }
+    .spec-block { font-size: 16px; line-height: 24px; font-weight: 600; }
+    .spec-body { font-size: 14px; line-height: 22px; }
+    .spec-help { font-size: 13px; line-height: 20px; color: var(--n-6); }
+    .spec-tag { font-size: 12px; line-height: 18px; font-weight: 500; }
+    .spec-big { font-size: 28px; line-height: 36px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .space-demo { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .space-demo .bar { background: var(--c-brand-soft); border: 1px solid rgba(31,111,235,.25); color: var(--c-brand-hover); font-size: 12px; text-align: center; border-radius: 4px; }
+    .shadow-demo { display: flex; gap: 24px; flex-wrap: wrap; }
+    .shadow-demo .box { width: 150px; height: 72px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--n-3); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--n-6); }
+    .doi { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .doi ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 24px; color: var(--n-7); }
+    @media (max-width: 760px) { .doi { grid-template-columns: 1fr; } .input { width: 100%; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>校园综合服务平台 · 设计规范预览</h1>
+  <p class="lead">本页是 <code>docs/design/DESIGN.md</code> 的可视化对照：所有颜色 / 字号 / 间距均取自同一套 token；组件样式与 <code>frontend/src/styles/global.css</code>、<code>portal/css/theme.css</code> 一致。</p>
+
+  <div class="card">
+    <h2>1. 色彩角色</h2>
+    <div class="row">
+      <div class="swatch"><div class="box" style="background:#1F6FEB"></div><div class="meta"><b>品牌主色</b><span>#1F6FEB · 4.62:1</span></div></div>
+      <div class="swatch"><div class="box" style="background:#1A5FD0"></div><div class="meta"><b>主色悬停</b><span>#1A5FD0</span></div></div>
+      <div class="swatch"><div class="box" style="background:#EAF2FF"></div><div class="meta"><b>主色浅底</b><span>#EAF2FF</span></div></div>
+      <div class="swatch"><div class="box" style="background:#16A34A"></div><div class="meta"><b>成功</b><span>#16A34A · 文字 #15803D</span></div></div>
+      <div class="swatch"><div class="box" style="background:#D97706"></div><div class="meta"><b>警告</b><span>#D97706 · 文字 #B45309</span></div></div>
+      <div class="swatch"><div class="box" style="background:#DC2626"></div><div class="meta"><b>危险</b><span>#DC2626 · 4.83:1</span></div></div>
+      <div class="swatch"><div class="box" style="background:#0EA5E9"></div><div class="meta"><b>信息</b><span>#0EA5E9 · 文字 #0369A1</span></div></div>
+    </div>
+    <div class="row" style="margin-top: 16px">
+      <div class="swatch"><div class="box" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0"></div><div class="meta"><b>中性 1</b><span>#F8FAFC</span></div></div>
+      <div class="swatch"><div class="box" style="background:#F1F5F9"></div><div class="meta"><b>中性 2</b><span>#F1F5F9</span></div></div>
+      <div class="swatch"><div class="box" style="background:#E2E8F0"></div><div class="meta"><b>中性 3</b><span>#E2E8F0</span></div></div>
+      <div class="swatch"><div class="box" style="background:#CBD5E1"></div><div class="meta"><b>中性 4</b><span>#CBD5E1</span></div></div>
+      <div class="swatch"><div class="box" style="background:#94A3B8"></div><div class="meta"><b>中性 5</b><span>#94A3B8</span></div></div>
+      <div class="swatch"><div class="box" style="background:#64748B"></div><div class="meta"><b>中性 6</b><span>#64748B · 4.76:1</span></div></div>
+      <div class="swatch"><div class="box" style="background:#334155"></div><div class="meta"><b>中性 7</b><span>#334155</span></div></div>
+      <div class="swatch"><div class="box" style="background:#1E293B"></div><div class="meta"><b>中性 8</b><span>#1E293B</span></div></div>
+      <div class="swatch"><div class="box" style="background:#0F172A"></div><div class="meta"><b>中性 9</b><span>#0F172A</span></div></div>
+    </div>
+    <div class="row" style="margin-top: 16px">
+      <span class="pill is-info"><i></i>待派单</span>
+      <span class="pill is-primary"><i></i>维修中</span>
+      <span class="pill is-warning"><i></i>待审核</span>
+      <span class="pill is-success"><i></i>已完成</span>
+      <span class="pill is-danger"><i></i>已驳回</span>
+      <span class="pill"><i></i>草稿</span>
+      <span class="muted">状态徽标：色点 + 业务术语双编码；禁止仅用颜色表达状态。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. 字体与字号（6 级）</h2>
+    <div class="type-row"><span class="muted">页面标题</span><span class="spec-title">校园综合服务平台</span><span class="spec-help">20 / 28 / 600</span></div>
+    <div class="type-row"><span class="muted">区块标题</span><span class="spec-block">服务大厅 · 今日待办</span><span class="spec-help">16 / 24 / 600</span></div>
+    <div class="type-row"><span class="muted">正文</span><span class="spec-body">报修、场馆、活动、失物、闲置、跑腿与反馈，一个入口全部办理。</span><span class="spec-help">14 / 22 / 400</span></div>
+    <div class="type-row"><span class="muted">辅助</span><span class="spec-help">状态流转由服务端校验，越级操作返回业务提示。</span><span class="spec-help">13 / 20 / 400</span></div>
+    <div class="type-row"><span class="muted">标签</span><span class="spec-tag">已完成 · 已通过 · 待审核</span><span class="spec-help">12 / 18 / 500</span></div>
+    <div class="type-row"><span class="muted">看板大数字</span><span class="spec-big">1,286.50</span><span class="spec-help">28 / 36 / 600 · 等宽右对齐</span></div>
+  </div>
+
+  <div class="card">
+    <h2>3. 间距、圆角与阴影</h2>
+    <div class="space-demo">
+      <div class="bar" style="width:40px;height:4px">4</div>
+      <div class="bar" style="width:52px;height:8px">8</div>
+      <div class="bar" style="width:64px;height:12px">12</div>
+      <div class="bar" style="width:76px;height:16px">16</div>
+      <div class="bar" style="width:92px;height:24px">24</div>
+      <div class="bar" style="width:108px;height:32px">32</div>
+      <div class="bar" style="width:124px;height:48px">48</div>
+    </div>
+    <div class="row" style="margin-top: 16px">
+      <div style="width:96px;height:46px;border:1px solid var(--c-brand);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:12px">圆角 6</div>
+      <div style="width:96px;height:46px;border:1px solid var(--c-brand);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;font-size:12px">圆角 8</div>
+      <div style="width:96px;height:46px;border:1px solid var(--c-brand);border-radius:var(--r-xl);display:flex;align-items:center;justify-content:center;font-size:12px">圆角 12</div>
+    </div>
+    <div class="shadow-demo" style="margin-top: 16px">
+      <div class="box" style="box-shadow:var(--s1)">阴影一级</div>
+      <div class="box" style="box-shadow:var(--s2)">阴影二级</div>
+      <div class="box" style="box-shadow:var(--s3)">阴影三级</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. 组件全状态</h2>
+    <h3 style="font-size:14px;margin:0 0 8px;color:var(--n-7)">按钮：默认 / 悬停 / 按下 / 聚焦 / 禁用 / 加载</h3>
+    <div class="row" style="margin-bottom: 20px">
+      <button class="btn btn-primary">主按钮</button>
+      <button class="btn btn-primary" style="background:#1A5FD0">悬停态</button>
+      <button class="btn btn-primary" style="background:#164FB0">按下态</button>
+      <button class="btn btn-primary" style="box-shadow:0 0 0 3px rgba(31,111,235,.3)">聚焦态</button>
+      <button class="btn btn-primary" disabled>禁用态</button>
+      <button class="btn btn-primary" disabled><i class="spin"></i>加载中</button>
+      <button class="btn btn-plain">次按钮</button>
+      <button class="btn btn-text">文字按钮</button>
+      <button class="btn btn-danger">危险按钮</button>
+    </div>
+
+    <h3 style="font-size:14px;margin:0 0 8px;color:var(--n-7)">输入：默认 / 悬停 / 聚焦 / 禁用 / 错误 / 只读</h3>
+    <div class="row" style="align-items:flex-start;margin-bottom: 20px">
+      <div><div class="field-label">默认</div><input class="input" placeholder="请输入账号"></div>
+      <div><div class="field-label">错误（红边 + 字段下方文案）</div><input class="input error" value="1380013"><div class="err-text">请填写正确的 11 位手机号</div></div>
+      <div><div class="field-label">禁用</div><input class="input" value="不可编辑" disabled></div>
+      <div><div class="field-label">只读</div><input class="input" value="只读查看" readonly></div>
+    </div>
+
+    <h3 style="font-size:14px;margin:0 0 8px;color:var(--n-7)">表格（行高 40 / 悬停 / 金额右对齐）与空态 / 骨架</h3>
+    <table>
+      <thead><tr><th>报修单号</th><th>故障类型</th><th>位置</th><th>状态</th><th style="text-align:right">材料费（元）</th></tr></thead>
+      <tbody>
+        <tr><td class="num">BX202612270001</td><td>水电维修</td><td>1 号教学楼 305</td><td><span class="pill is-primary"><i></i>维修中</span></td><td class="right">128.50</td></tr>
+        <tr><td class="num">BX202612270002</td><td>门窗维修</td><td>3 号宿舍楼 502</td><td><span class="pill is-warning"><i></i>待验收</span></td><td class="right">0.00</td></tr>
+        <tr><td class="num">BX202612260018</td><td>家具维修</td><td>图书馆 2 层</td><td><span class="pill is-success"><i></i>已完成</span></td><td class="right">36.00</td></tr>
+      </tbody>
+    </table>
+    <div class="pager">
+      <span class="muted" style="border:none;background:none">共 3 条</span>
+      <span class="disabled">上一页</span><span class="current">1</span><span class="disabled">下一页</span>
+      <span>10 条/页</span>
+    </div>
+    <div class="row" style="margin-top: 16px; align-items:stretch">
+      <div style="flex:1;min-width:220px;border:1px solid var(--n-3);border-radius:8px">
+        <div class="empty"><div class="circle"></div><div>暂无数据，调整筛选条件或稍后再试</div><div style="margin-top:8px"><button class="btn btn-plain">重置筛选</button></div></div>
+      </div>
+      <div style="flex:1;min-width:220px;border:1px solid var(--n-3);border-radius:8px;padding:20px">
+        <div class="skeleton" style="width:40%"></div><div class="skeleton"></div><div class="skeleton" style="width:78%"></div><div class="skeleton" style="width:60%"></div>
+        <div class="muted" style="margin-top:8px">加载骨架（> 300ms 使用）</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px;margin:20px 0 8px;color:var(--n-7)">上传（空 / 上传中 / 成功 / 失败重试）与弹窗（危险确认）</h3>
+    <div class="row" style="align-items:flex-start">
+      <div class="upload-box">＋ 上传图片</div>
+      <div class="upload-box" style="border-style:solid;border-color:var(--c-brand);color:var(--c-brand-hover)"><i class="spin" style="border-color:rgba(31,111,235,.3);border-top-color:#1F6FEB"></i>上传中</div>
+      <div class="upload-box ok">上传成功<br>已压缩</div>
+      <div class="upload-box fail">上传失败<a href="javascript:void(0)">点击重试</a></div>
+      <div class="dialog">
+        <div class="hd">停用学校</div>
+        <div class="bd">确认对「哈尔滨信息工程学院」执行停用学校？停用后该校无法登录，数据仍可导出，操作会写入平台审计日志。</div>
+        <div class="ft"><button class="btn btn-plain">取消</button><button class="btn btn-danger">确认停用</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. 页面骨架三范式</h2>
+    <div class="row" style="align-items:stretch">
+      <div style="flex:1;min-width:220px;border:1px solid var(--n-3);border-radius:8px;padding:16px">
+        <div class="spec-block" style="margin-bottom:8px">列表页</div>
+        <div class="muted">页头（标题 + 主操作）→ 可折叠筛选条 → 左批量 / 右新建 → 表格 → 分页</div>
+        <div style="margin-top:12px;height:8px;background:var(--n-2);border-radius:4px"></div><div style="margin-top:8px;height:8px;background:var(--n-2);border-radius:4px;width:70%"></div>
+      </div>
+      <div style="flex:1;min-width:220px;border:1px solid var(--n-3);border-radius:8px;padding:16px">
+        <div class="spec-block" style="margin-bottom:8px">表单页</div>
+        <div class="muted">左 2/3 主字段 + 右 1/3 辅助字段；底部固定操作条：取消在左、保存在右</div>
+        <div class="row" style="margin-top:12px"><div style="flex:2;height:36px;background:var(--n-2);border-radius:6px"></div><div style="flex:1;height:36px;background:var(--n-2);border-radius:6px"></div></div>
+      </div>
+      <div style="flex:1;min-width:220px;border:1px solid var(--n-3);border-radius:8px;padding:16px">
+        <div class="spec-block" style="margin-bottom:8px">详情页</div>
+        <div class="muted">顶部摘要卡（状态 + 关键数字 + 主操作）→ 业务信息 / 流转时间线 / 附件 / 操作日志</div>
+        <div style="margin-top:12px;display:flex;gap:8px"><span class="pill is-success"><i></i>正常</span><span class="pill is-primary"><i></i>标准版</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>6. Do / Don't</h2>
+    <div class="doi">
+      <div><div class="spec-block" style="color:var(--c-success-text);margin-bottom:6px">Do</div>
+        <ul>
+          <li>状态双编码：色点 + 业务术语</li><li>金额等宽右对齐，保留两位小数</li><li>行高 40、表头中性 1 底色</li><li>错误文案贴字段下方并加红边</li>
+          <li>危险操作红色 + 二次确认写明后果</li><li>空态：插图 + 引导 + 主操作</li><li>&gt; 300ms 用骨架屏 / loading</li><li>间距只用 8pt 标尺（4/8/12/16/24/32/48）</li>
+        </ul>
+      </div>
+      <div><div class="spec-block" style="color:#B91C1C;margin-bottom:6px">Don't</div>
+        <ul>
+          <li>不用渐变发光玻璃拟态做底</li><li>不单独用颜色表达状态</li><li>正文不超过 28px、不用艺术字</li><li>不让主色铺满整屏</li>
+          <li>不用 placeholder 当 label</li><li>不出现三层弹窗</li><li>一页不出现两种主按钮样式</li><li>表格行不超过 3 个文字按钮</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title th:text="${status != null ? status + ' · 页面暂时无法访问' : '页面暂时无法访问'}">页面暂时无法访问</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <style>
+    body { background: #F7F9FC; }
+    .error-wrap { min-height: 86vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .error-card { max-width: 520px; width: 100%; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 36px 28px; text-align: center; box-shadow: 0 8px 24px rgba(15, 23, 42, .06); }
+    .error-code { font-size: 64px; line-height: 1.1; font-weight: 600; color: #1F6FEB; font-variant-numeric: tabular-nums; }
+    .error-card h1 { font-size: 20px; margin: 12px 0 8px; color: #0F172A; }
+    .error-card p { color: #64748B; font-size: 14px; margin: 0 0 20px; }
+  </style>
+</head>
+<body>
+<main class="error-wrap">
+  <div class="error-card">
+    <div class="error-code" th:text="${status != null ? status : 500}">500</div>
+    <h1 th:switch="${status}">
+      <span th:case="404">页面不存在</span>
+      <span th:case="403">没有访问权限</span>
+      <span th:case="400">请求参数有误</span>
+      <span th:case="*">服务暂时不可用</span>
+    </h1>
+    <p th:switch="${status}">
+      <span th:case="404">您访问的页面不存在或已搬迁，请检查地址是否正确。</span>
+      <span th:case="403">当前账号或网络无权访问该页面，请返回首页或稍后重试。</span>
+      <span th:case="400">提交的请求无法被识别，请返回上一页重新操作。</span>
+      <span th:case="*">系统开小差了，请稍后刷新重试；如持续出现请稍后再来或联系学校服务电话。</span>
+    </p>
+    <div class="d-flex flex-wrap gap-2 justify-content-center">
+      <a class="btn btn-primary" href="/">返回首页</a>
+      <a class="btn btn-outline-primary" href="/tenant/login">学校登录</a>
+      <a class="btn btn-outline-primary" href="/platform/login">平台登录</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

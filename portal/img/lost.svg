@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="失物招领">
+  <rect width="640" height="400" fill="#E8F7EE"/>
+  <g fill="none" stroke="#16A34A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="190" y="150" width="260" height="180" rx="20" fill="#fff"/>
+    <path d="M260 150v-24c0-16 12-28 28-28h64c16 0 28 12 28 28v24"/>
+    <path d="M190 220h260"/>
+    <rect x="295" y="200" width="50" height="40" rx="8" fill="#16A34A"/>
+  </g>
+  <circle cx="480" cy="110" r="42" fill="#BBF7D0"/>
+</svg>

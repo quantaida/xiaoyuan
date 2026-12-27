@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head('服务暂停', '该校服务已暂停', null, '/', null)}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="container">
+    <div class="state-page">
+      <img src="/img/logo.svg" alt="" width="56" height="56" class="mb-3">
+      <div class="code">暂停服务</div>
+      <h1 th:text="${site.schoolName} + ' · 服务暂停中'">服务暂停中</h1>
+      <p th:text="${message != null and !#strings.isEmpty(message) ? message : '该校服务已暂停，恢复后将第一时间重新开放，给您带来不便敬请谅解。'}">该校服务已暂停</p>
+      <div class="d-flex flex-wrap gap-2 justify-content-center">
+        <a class="btn btn-primary" href="/">返回首页</a>
+        <a class="btn btn-outline-primary" href="/message">在线留言</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

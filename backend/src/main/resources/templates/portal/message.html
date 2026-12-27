@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head('在线留言', '咨询、建议、投诉、报修与表扬，在线提交并获取反馈单号', null, '/message', null)}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item active" aria-current="page">在线留言</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">在线留言</h1>
+      <p class="page-lead mb-0">咨询、建议、投诉、报修或表扬，提交后生成反馈单号，方便后续查询进度</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-7">
+          <div class="side-card">
+            <div class="alert-business ok mb-3" th:if="${success != null and !#strings.isEmpty(success)}" role="status">
+              <strong th:text="${success}">提交成功</strong>
+              <div class="mt-1" th:if="${feedbackNo != null and !#strings.isEmpty(feedbackNo)}">反馈单号：<strong class="num" th:text="${feedbackNo}">FK202601010001</strong></div>
+              <div class="mt-1" th:if="${queryCode != null and !#strings.isEmpty(queryCode)}">查询码：<strong class="num" th:text="${queryCode}">123456</strong>（请妥善保存，用于查询办理进度）</div>
+              <div class="mt-2">
+                <a class="btn btn-primary btn-sm" href="/message">再写一条留言</a>
+                <a class="btn btn-outline-primary btn-sm" href="/">返回首页</a>
+              </div>
+            </div>
+
+            <div class="alert-business err mb-3" th:if="${error != null and !#strings.isEmpty(error)}" role="alert" th:text="${error}">提交未成功，请检查填写内容后重试</div>
+
+            <form th:if="${success == null or #strings.isEmpty(success)}" action="/message" method="post" data-lead-form data-warn-leave novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="leadName">您的称呼 <span class="text-danger">*</span></label>
+                <input class="form-control" id="leadName" name="leadName" type="text" maxlength="30" required autocomplete="name"
+                       th:value="${form != null ? form['leadName'] : ''}" placeholder="请输入姓名或称呼">
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="phone">手机号码 <span class="text-danger">*</span></label>
+                <input class="form-control" id="phone" name="phone" type="tel" maxlength="11" pattern="1[0-9]{10}" required autocomplete="tel"
+                       th:value="${form != null ? form['phone'] : ''}" placeholder="请输入 11 位手机号，便于工作人员与您联系">
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="leadType">留言类型 <span class="text-danger">*</span></label>
+                <select class="form-select" id="leadType" name="leadType" required>
+                  <option th:each="t : ${leadTypes}" th:value="${t}" th:text="${t}" th:selected="${form != null and form['leadType'] == t}">咨询</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="content">留言内容 <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="content" name="content" rows="5" maxlength="1000" required
+                          placeholder="请详细描述您要咨询、建议或反馈的事项（10–1000 字）" th:text="${form != null ? form['content'] : ''}"></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="captchaCode">图形验证码 <span class="text-danger">*</span></label>
+                <div class="d-flex gap-2 align-items-center">
+                  <input class="form-control" id="captchaCode" name="captchaCode" type="text" maxlength="6" required autocomplete="off" placeholder="请输入右侧验证码">
+                  <input type="hidden" name="captchaId" data-captcha-id th:value="${captcha.captchaId}">
+                  <img class="captcha-img flex-shrink-0" data-captcha-img th:src="${captcha.image}" alt="图形验证码，点击刷新" title="看不清？点击刷新" width="112" height="42">
+                </div>
+                <div class="form-text">看不清可点击图片刷新，验证码不区分大小写。</div>
+              </div>
+              <input type="hidden" name="sourcePage" value="/message">
+              <div class="alert-business ok mb-3" data-form-tip hidden></div>
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <button class="btn btn-primary" type="submit" data-submit-btn>提交留言</button>
+                <span class="small text-muted">提交即表示同意学校按隐私政策处理您的联系方式</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="col-12 col-lg-5">
+          <div class="side-card mb-4">
+            <h2 class="fs-6 fw-semibold mb-3">留言须知</h2>
+            <ul class="small text-muted d-flex flex-column gap-2 mb-0 ps-3">
+              <li>请如实填写称呼与手机号，便于工作人员核实情况并与您联系。</li>
+              <li>同一手机号 60 秒内仅可提交一次，请勿重复提交。</li>
+              <li>涉及报修、投诉等事项，提交后将同步生成反馈单，可在登录后查看办理进度。</li>
+              <li>请遵守法律法规，勿提交与校园服务无关或含有不当内容的信息。</li>
+            </ul>
+          </div>
+          <div class="side-card mb-4" th:if="${site.contactPhone != null and !#strings.isEmpty(site.contactPhone)}">
+            <h2 class="fs-6 fw-semibold mb-2">电话咨询</h2>
+            <div class="num fs-5 fw-semibold" th:text="${site.contactPhone}">0571-88880001</div>
+            <div class="small text-muted mt-1">工作时间：工作日 8:30–17:30</div>
+          </div>
+          <div class="side-card" style="background:var(--brand-soft);border-color:transparent">
+            <h2 class="fs-6 fw-semibold mb-2">栏目导航</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-outline-primary btn-sm" th:each="cat : ${categories}" th:if="${!cat.external}" th:href="${cat.path != null and !#strings.isEmpty(cat.path) ? cat.path : '/category/' + cat.id}" th:text="${cat.name}">栏目</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

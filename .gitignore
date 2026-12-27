@@ -1,0 +1,51 @@
+# ---- 构建产物 ----
+backend/target/
+frontend/node_modules/
+frontend/dist/
+miniapp/node_modules/
+miniapp/unpackage/
+*.jar
+*.war
+
+# ---- 运行数据与日志 ----
+backend/logs/
+backend/data/
+data/
+logs/
+uploads/
+*.log
+*.pid
+
+# ---- 本地环境与密钥（示例文件保留） ----
+.env
+.env.*
+!.env.example
+deploy/.env
+deploy/.env.*
+!deploy/.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# ---- 演示数据（由 docs/demo-data 生成，不入库） ----
+docs/demo-data/*.sql
+docs/demo-data/*.sql.gz
+*.sql.gz
+
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 临时文件 ----
+*.tmp
+*.bak
+*.swp
+*~

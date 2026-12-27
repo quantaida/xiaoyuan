@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head('失物招领', '查看校园失物招领启事，拾物寻物公开信息', null, '/lost', null)}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item active" aria-current="page">失物招领</li>
+        </ol>
+      </nav>
+      <h1 class="page-title">失物招领</h1>
+      <p class="page-lead mb-0">公开的寻物与招领启事，捡到或丢失物品可登录后发布启事</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <form class="row g-2 mb-4" action="/lost" method="get" role="search">
+        <div class="col-12 col-sm-5 col-lg-4">
+          <label class="visually-hidden" for="lostKeyword">物品名称或地点</label>
+          <input class="form-control" id="lostKeyword" name="keyword" type="search" th:value="${keyword}" placeholder="输入物品名称、地点搜索" maxlength="40">
+        </div>
+        <div class="col-8 col-sm-4 col-lg-3">
+          <label class="visually-hidden" for="lostType">启事类型</label>
+          <select class="form-select" id="lostType" name="itemType">
+            <option value="">全部类型</option>
+            <option value="拾物" th:selected="${itemType == '拾物'}">拾物（招领）</option>
+            <option value="寻物" th:selected="${itemType == '寻物'}">寻物（寻找失物）</option>
+          </select>
+        </div>
+        <div class="col-4 col-sm-auto">
+          <button class="btn btn-primary w-100" type="submit">筛选</button>
+        </div>
+        <div class="col-12 col-sm-auto" th:if="${!#strings.isEmpty(keyword) or !#strings.isEmpty(itemType)}">
+          <a class="btn btn-outline-primary w-100" href="/lost">清空条件</a>
+        </div>
+      </form>
+
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <span class="small text-muted">共找到 <span class="num" th:text="${total}">0</span> 条启事</span>
+        <span class="small text-muted" th:if="${totalPages > 1}">第 <span class="num" th:text="${page}">1</span> / <span class="num" th:text="${totalPages}">1</span> 页</span>
+      </div>
+
+      <div class="empty-state side-card" th:if="${items == null or items.isEmpty()}">
+        <img src="/img/empty.svg" alt="" width="160" height="110" loading="lazy">
+        <div class="title">暂无失物招领启事</div>
+        <div>有新的寻物或招领信息发布后会展示在这里，也可以在线留言求助</div>
+      </div>
+
+      <div class="row g-4" th:if="${items != null and !items.isEmpty()}">
+        <div class="col-12 col-sm-6 col-lg-4" th:each="it : ${items}">
+          <article class="p-card">
+            <a class="cover" th:href="${'/lost/' + it.id}">
+              <img src="/img/lost.svg" alt="" loading="lazy" width="640" height="360">
+            </a>
+            <div class="body">
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="p-tag" th:classappend="${it.itemType == '拾物'} ? 'p-tag-success' : 'p-tag-warning'" th:text="${it.itemType == '拾物' ? '拾物招领' : '寻物启事'}">寻物启事</span>
+                <span class="small text-muted" th:if="${it.category != null and !#strings.isEmpty(it.category)}" th:text="${it.category}">类别</span>
+              </div>
+              <h2 class="title"><a th:href="${'/lost/' + it.id}" th:text="${it.itemName}">物品名称</a></h2>
+              <div class="summary">
+                <span th:if="${it.location != null and !#strings.isEmpty(it.location)}" th:text="${it.location}">地点</span>
+                <span th:if="${it.lostTime != null and !#strings.isEmpty(it.lostTime)}"> · <span th:text="${it.lostTime}">时间</span></span>
+              </div>
+              <div class="meta">
+                <span th:if="${it.createdAt != null}" class="num" th:text="${#temporals.format(it.createdAt, 'yyyy-MM-dd')}">日期</span>
+                <span>查看详情 ›</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="分页导航" th:if="${totalPages > 1}">
+        <a th:if="${page > 1}" th:href="@{${pageBase}(page=${page - 1}, keyword=${keyword}, itemType=${itemType})}" rel="prev">上一页</a>
+        <span th:if="${page <= 1}" class="disabled">上一页</span>
+        <th:block th:each="i : ${#numbers.sequence(1, totalPages)}">
+          <th:block th:if="${i == 1 or i == totalPages or (i >= page - 2 and i <= page + 2)}">
+            <span th:if="${i == page}" class="current" th:text="${i}">1</span>
+            <a th:if="${i != page}" th:href="@{${pageBase}(page=${i}, keyword=${keyword}, itemType=${itemType})}" th:text="${i}">2</a>
+          </th:block>
+        </th:block>
+        <a th:if="${page < totalPages}" th:href="@{${pageBase}(page=${page + 1}, keyword=${keyword}, itemType=${itemType})}" rel="next">下一页</a>
+        <span th:if="${page >= totalPages}" class="disabled">下一页</span>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

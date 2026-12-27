@@ -1,0 +1,32 @@
+[Unit]
+Description=Quantaida Campus Service (校园综合服务平台后端)
+Documentation=file:/opt/campus/docs/部署手册.md
+After=network.target mysqld.service redis.service
+Wants=mysqld.service redis.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/campus
+EnvironmentFile=/opt/campus/.env
+ExecStart=/usr/bin/java -Xms512m -Xmx1536m -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai -jar /opt/campus/quantaida-campus-service.jar --spring.profiles.active=prod
+# 崩溃自动重启（无限次，每次间隔 5 秒）
+Restart=always
+RestartSec=5
+# JVM 退出码 143（SIGTERM）视为正常停止
+SuccessExitStatus=143
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+# 日志：应用日志由 LOG_PATH 落盘到 /opt/campus/logs/campus.log，stdout 进入 journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=campus-backend
+
+# 安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/campus/logs /opt/campus/storage /opt/campus/backup /opt/campus/data
+
+[Install]
+WantedBy=multi-user.target

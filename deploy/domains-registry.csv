@@ -1,0 +1,3 @@
+域名,类型,归属学校,证书方式,证书路径,签发日期,到期日,负责人,备注
+*.quantaida.cloud,通配符,平台与全部学校二级域名,宝塔通配符证书,/www/server/panel/vhost/cert/quantaida.cloud/fullchain.pem,2026-12-27,2027-12-27,平台运维,覆盖 www/admin/*.quantaida.cloud；到期前 30 天续签
+www.example.edu.cn,自定义域名,（示例）学校自定义域名,逐域名单独签发,/www/server/panel/vhost/cert/www.example.edu.cn/fullchain.pem,,,学校信息中心,登记后需在平台端「域名与门户配置」校验通过并启用

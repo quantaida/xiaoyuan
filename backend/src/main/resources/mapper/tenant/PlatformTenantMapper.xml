@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.quantaida.campus.module.tenant.mapper.PlatformTenantMapper">
+    <select id="selectEnabledForLogin" resultType="com.quantaida.campus.module.tenant.entity.PlatformTenant">
+        SELECT * FROM platform_tenant
+        WHERE archive_status = 0 AND status IN ('试用', '正常', '欠费')
+        <if test="keyword != null and keyword != ''">
+            AND school_name LIKE CONCAT('%', #{keyword}, '%')
+        </if>
+        ORDER BY id ASC
+        LIMIT #{offset}, #{limit}
+    </select>
+    <select id="countEnabledForLogin" resultType="long">
+        SELECT COUNT(*) FROM platform_tenant
+        WHERE archive_status = 0 AND status IN ('试用', '正常', '欠费')
+        <if test="keyword != null and keyword != ''">
+            AND school_name LIKE CONCAT('%', #{keyword}, '%')
+        </if>
+    </select>
+</mapper>

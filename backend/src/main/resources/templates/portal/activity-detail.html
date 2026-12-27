@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head(${activity.activityName}, ${activity.description}, null, ${'/activities/' + activity.id}, ${activity.coverImage})}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item"><a href="/activities">活动报名</a></li>
+          <li class="breadcrumb-item active" aria-current="page" th:text="${activity.activityName}">活动名称</li>
+        </ol>
+      </nav>
+      <h1 class="page-title" th:text="${activity.activityName}">活动名称</h1>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <span class="p-tag" th:classappend="${activity.status == '报名中'} ? 'p-tag-success' : (${activity.status == '报名截止' or activity.status == '进行中'} ? 'p-tag-warning' : 'p-tag-muted')" th:text="${activity.status}">报名中</span>
+        <span class="small text-muted" th:if="${activity.organizerName != null and !#strings.isEmpty(activity.organizerName)}">主办方：<span th:text="${activity.organizerName}">主办方</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <article class="side-card mb-4">
+            <img class="img-fluid rounded-3 mb-4 w-100" th:src="${#strings.isEmpty(activity.coverImage) ? '/img/activity.svg' : activity.coverImage}" th:alt="${activity.activityName}" src="/img/activity.svg" style="max-height:380px;object-fit:cover" data-fallback="/img/activity.svg">
+            <h2 class="fs-5 fw-semibold mb-3">活动详情</h2>
+            <div class="article-body" th:if="${activity.description != null and !#strings.isEmpty(activity.description)}" style="white-space:pre-line" th:text="${activity.description}">活动介绍</div>
+            <p class="text-muted mb-0" th:if="${activity.description == null or #strings.isEmpty(activity.description)}">主办方暂未填写活动详细介绍，如有疑问请在线留言咨询。</p>
+          </article>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="side-card mb-4">
+            <h2 class="fs-6 fw-semibold mb-3">报名信息</h2>
+            <ul class="list-unstyled small d-flex flex-column gap-3 mb-3">
+              <li>
+                <div class="text-muted">活动时间</div>
+                <div class="num fw-semibold" th:text="${startText} + ' 至 ' + ${endText}">时间</div>
+              </li>
+              <li th:if="${!#strings.isEmpty(deadlineText)}">
+                <div class="text-muted">报名截止</div>
+                <div class="num fw-semibold" th:text="${deadlineText}">截止时间</div>
+              </li>
+              <li th:if="${activity.location != null and !#strings.isEmpty(activity.location)}">
+                <div class="text-muted">活动地点</div>
+                <div class="fw-semibold" th:text="${activity.location}">地点</div>
+              </li>
+              <li>
+                <div class="text-muted">活动费用</div>
+                <div class="fw-semibold num" th:if="${activity.fee != null and activity.fee.signum() > 0}" th:text="'¥' + ${activity.fee}">¥0</div>
+                <div class="fw-semibold" th:if="${activity.fee == null or activity.fee.signum() == 0}">免费</div>
+              </li>
+              <li th:if="${activity.needReview != null and activity.needReview == 1}">
+                <div class="text-muted">报名方式</div>
+                <div class="fw-semibold">需主办方审核，审核通过后视为报名成功</div>
+              </li>
+              <li th:if="${activity.allowCompanion != null and activity.allowCompanion == 1}">
+                <div class="text-muted">同行人员</div>
+                <div class="fw-semibold">允许携带同行人员，最多 <span class="num" th:text="${activity.maxCompanion == null ? 0 : activity.maxCompanion}">0</span> 人</div>
+              </li>
+            </ul>
+            <div class="mb-2 d-flex justify-content-between small">
+              <span class="text-muted">报名进度</span>
+              <span class="num"><span th:text="${activity.signupCount == null ? 0 : activity.signupCount}">0</span> / <span th:text="${activity.quota == null ? 0 : activity.quota}">0</span> 人</span>
+            </div>
+            <div class="progress-thin mb-3" role="progressbar" th:attr="aria-valuenow=${signupRate}" aria-valuemin="0" aria-valuemax="100">
+              <span th:style="'width:' + ${signupRate} + '%'"></span>
+            </div>
+            <div class="d-grid">
+              <a class="btn btn-primary" href="/tenant/login">登录后报名</a>
+            </div>
+            <p class="small text-muted mt-2 mb-0">报名、候补与取消规则以登录后的报名页面为准。</p>
+          </div>
+
+          <div class="side-card" style="background:var(--brand-soft);border-color:transparent">
+            <h2 class="fs-6 fw-semibold mb-2">活动咨询</h2>
+            <p class="small text-muted mb-3">对活动安排有疑问，可在线留言，学校工作人员会尽快回复。</p>
+            <a class="btn btn-primary btn-sm" href="/message">在线留言</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>

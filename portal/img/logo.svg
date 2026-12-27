@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="校园综合服务平台">
+  <rect width="64" height="64" rx="14" fill="#1F6FEB"/>
+  <path d="M32 12 10 23l22 11 22-11-22-11Z" fill="#fff"/>
+  <path d="M17 30v11c0 5 7 10 15 10s15-5 15-10V30l-15 7.5L17 30Z" fill="#BFD7FF"/>
+  <circle cx="50" cy="41" r="4" fill="#FFD166"/>
+</svg>

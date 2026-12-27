@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{portal/layout :: head(${page.title}, ${page.seoDescription}, ${page.seoKeywords}, ${currentPath}, null)}"></head>
+<body th:style="'--brand-color:' + ${site.brandColor} + ';--bs-primary:' + ${site.brandColor}">
+<header th:replace="~{portal/layout :: header}"></header>
+
+<main>
+  <section class="section-tight" style="background:var(--brand-soft)">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item active" aria-current="page" th:text="${page.title}">单页标题</li>
+        </ol>
+      </nav>
+      <h1 class="page-title" th:text="${page.title}">单页标题</h1>
+      <p class="page-lead mb-0" th:if="${page.seoDescription != null and !#strings.isEmpty(page.seoDescription)}" th:text="${page.seoDescription}">简介</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-9">
+          <article class="side-card">
+            <div class="article-body" th:if="${html != null and !#strings.isEmpty(html)}" th:utext="${html}">页面内容</div>
+            <p class="text-muted mb-0" th:if="${html == null or #strings.isEmpty(html)}">该页面内容正在完善中，如有疑问请在线留言咨询。</p>
+          </article>
+        </div>
+        <aside class="col-12 col-lg-3">
+          <div class="side-card" style="background:var(--brand-soft);border-color:transparent">
+            <h2 class="fs-6 fw-semibold mb-2">需要帮助？</h2>
+            <p class="small text-muted mb-3">如对页面内容有疑问，欢迎在线留言，学校工作人员会尽快回复。</p>
+            <a class="btn btn-primary btn-sm w-100" href="/message">在线留言</a>
+            <a class="btn btn-outline-primary btn-sm w-100 mt-2" href="/">返回首页</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{portal/layout :: footer}"></footer>
+<th:block th:replace="~{portal/layout :: scripts}"></th:block>
+</body>
+</html>
